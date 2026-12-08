@@ -24,6 +24,30 @@
           "value": "该不等式给出三个测量结果时在任意方置换下对称的贝尔刻面，在二输出情形还原为 Mermin–Bell 不等式。目标精确刻画作者三输出构造在完整局域关联多面体上的刻面性质。"
         }
       },
+      "review": {
+        "boundary_cases": "Equation (18) is printed for K = 2,3. Its ternary version is frozen here. The authors report failure of the facet property at K = 4 and 5 for the candidate.",
+        "correspondence": {
+          "conclusion": "The literal Eq. (18) has local lower bound 2 and a proper nonempty equality face of affine codimension one.",
+          "correspondence": "The submitted English and Chinese content preserve the four setting-weight coefficient functions, full table domain, inequality direction and affine dimension identity. Frozen Lean uses the eight setting triples, all outcomes and the finrank of the direction of each affine span.",
+          "definitions": "Equation (2) defines bracket expectations. The deterministic tables in Section II and footnote 1 generate the local polytope. Each term in Eq. (18) uses the residue of the sum of the three outcomes.",
+          "hypotheses": "Three parties with two settings per party and three outcomes per setting. Local behaviours are convex mixtures of deterministic tables.",
+          "reviewer": "site-review-GXfiZYLQARlDZPdvedPR8PgeVMkS9W_WjQHEmw9dQPc",
+          "scope": "Section IV’s concrete ternary construction answers the existence question for three outputs. The Appendix B uniform facet conjecture for (B1) specializes at K = 3 to an equivalent facet via relabelling. The two registered scopes are ternary and uniform respectively.",
+          "source_statement": "arXiv:1204.3829v2, Section IV, PDF p. 4, asks for a more symmetric generalization of the tripartite Mermin–Bell facet and supplies Eq. (18) for K = 2,3."
+        },
+        "dependencies": "The exact frozen file elaborated under Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The ternary facet proof remains to be formalized.",
+        "domains": "All 729 deterministic strategies on three parties, two settings and three outputs. Real convex mixtures take values in 216 conditional probability coordinates.",
+        "evidence": {
+          "audit_sha256": "7fec64d3002a93b2dacc2f6fb7d43f972bd6e4f50a803740aa7b2e05806098dd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fdbbce1cd76e51aa50806f24501ff30e3a6d5d58d811a6269a5a134b6374a5d5"
+        },
+        "nonvacuity": "The deterministic all-zero strategy attains 2 and the strategy with only Charlie’s second output equal to 1 gives 8.",
+        "preparer": "site-publication-9a18ba8732dc33c6a7f8547915c68aa14e3d495b",
+        "reviewer": "site-review-GXfiZYLQARlDZPdvedPR8PgeVMkS9W_WjQHEmw9dQPc",
+        "source_sha256": "e1ccf326fe01734d6b54c3e6b1975e412c46cf29838e79f5a994694a51fb9984",
+        "target_digest": "e22c8a5993c5eaa01f7c689a2849bb5cc556af6f8587fdcb06df11179becfe71"
+      },
       "source": {
         "authors": [
           "Basile Grandjean",
@@ -38,7 +62,7 @@
         "revision": "9a18ba8732dc33c6a7f8547915c68aa14e3d495b",
         "sha256": "e1ccf326fe01734d6b54c3e6b1975e412c46cf29838e79f5a994694a51fb9984"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e22c8a5993c5eaa01f7c689a2849bb5cc556af6f8587fdcb06df11179becfe71"
     }
   }
