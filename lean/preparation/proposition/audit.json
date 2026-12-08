@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 2 indices 0 and 1 index the paper’s settings 1 and 2. Each Fin 3 outcome is 0, 1, or 2.",
+      "clause": "settings-outcomes-and-local-hull",
+      "conclusion": "The convex hull of the range of deterministic tables is the full local polytope in the joint conditional probability coordinates.",
+      "definitions": "Three Fin 2 setting indices and three Fin 3 outcomes give 216 real coordinates. The vertex indicator selects the joint deterministic outcome.",
+      "dependencies": "Finite products and functions, Set.range, and the real convexHull from Mathlib implement the strategy model.",
+      "hypotheses": "Every local behaviour is a real convex combination of deterministic strategies on the specified scenario.",
+      "nonvacuity": "The all-zero assignment gives a deterministic table with one unit coordinate per setting triple.",
+      "quantifiers": "All choices for six outputs across the two settings of the three parties generate the local hull.",
+      "scope_and_credit": "Grandjean, Liang, Bancal, Brunner and Gisin, arXiv:1204.3829v2. Section II and footnote 1 specify deterministic local strategies. Section IV fixes three outputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The K = 2 expression reduces to Eq. (4) by swapping both settings at every party and flipping both outputs at one party. The registered facet assertion uses K = 3.",
+      "clause": "equation-18",
+      "conclusion": "For setting-2 counts 0, 1, 2, and 3 the corresponding coefficient rows are (-2,-7,-6), (1,3,2), (0,1,2), and (1,3,2). The six mixed settings complete the party permutations.",
+      "definitions": "The natural modulo computes the least nonnegative residue. Integer coefficients preserve the negative signs and are cast to real weights.",
+      "dependencies": "Equation (2) relates conditional probabilities to bracket expectations. Lean finite sums, natural remainders and integer to real casts implement Eq. (18).",
+      "hypotheses": "The target instantiates K = 3 in a setting with two inputs at each of three parties. Each bracket in Eq. (18) uses the joint distribution at its own setting triple.",
+      "nonvacuity": "The all-zero assignment gives 2. The assignment with only the second output of Charlie set to 1 gives 8.",
+      "quantifiers": "The functional sums over all eight settings and all 27 output triples at each setting.",
+      "scope_and_credit": "Grandjean, Liang, Bancal, Brunner and Gisin, arXiv:1204.3829v2. Section IV, Eq. (18), PDF p. 4, is the literal formula used. The Appendix A cross-reference points to (A5). The normalized coefficients after exchanging setting labels are those of (A4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value 2 is attained and the face is proper. The codimension is relative to the local polytope embedded in the full 216-coordinate table.",
+      "clause": "validity-and-affine-codimension",
+      "conclusion": "The four conjuncts state validity, a nonempty equality face, a strict local point, and affine codimension one within the local polytope.",
+      "definitions": "The equality face is the intersection of the local polytope with the affine hyperplane at 2. The vectorSpan is the direction of the affine span.",
+      "dependencies": "Mathlib vectorSpan and Module.finrank represent the affine dimensions. The exact calculation verifies affine dimensions 124 and 123 using ranks over a prime field and matching real upper bounds.",
+      "hypotheses": "The inequality is considered on the real convex hull of deterministic local strategies at K = 3.",
+      "nonvacuity": "Independent enumeration finds 729 vertices, 189 attaining the bound, and vertices with strict inequality.",
+      "quantifiers": "Validity holds for every member of the local polytope. The equality and strict cases each require a member of the same polytope.",
+      "scope_and_credit": "Grandjean, Liang, Bancal, Brunner and Gisin, arXiv:1204.3829v2. Section IV and Appendix A report the affirmative ternary computation. A Lean proof of this full facet assertion was not identified at the fixed upstream commit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fdbbce1cd76e51aa50806f24501ff30e3a6d5d58d811a6269a5a134b6374a5d5",
+  "repository": "lean4human/L4H-20261208-223704-A3B8-FullySymmetricMerminBellThreeOutputFacet",
+  "reviewer_operation": "site-review-GXfiZYLQARlDZPdvedPR8PgeVMkS9W_WjQHEmw9dQPc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section IV and Appendix A give the explicit ternary witness and report the finite facet search. The manuscript preserves the three parties, two settings, three outcomes, literal weights and bound, and the complete local hull. Independent exact enumeration yields minimum 2, 189 attaining strategies and a strict strategy of value 8. The ranks of vertex differences modulo 101 are 124 on the full set and 123 on the tight set, giving matching affine dimensions over the reals. For the upper bounds, each single-party linear span has dimension at most five by equality of the two setting normalization sums, so the product tables span at most 125 dimensions. Common normalization lowers the affine bound to 124. The attained, nonconstant linear inequality cuts the dimension by at least one, and the equality face is generated by tight vertices. The Appendix A prose cites (A5), while switching all setting labels and expressing 2 minus Eq. (18) in its normalized residue coefficients gives the displayed (A4). At K = 3, switching all settings and negating each newly labelled setting-2 output takes the value of (B1) to the value of Eq. (18) plus 10. This relabelling connects the ternary local bound with the fixed upstream (B1) local-bound theorem. The fixed upstream has no complete Lean proof of the ternary facet or the uniform (B1) facet assertion.",
+  "source_digest": "e1ccf326fe01734d6b54c3e6b1975e412c46cf29838e79f5a994694a51fb9984",
+  "target_id": "proposition"
+}
