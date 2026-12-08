@@ -9,5 +9,37 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-223704-A3B8-FullySymmetricMerminBellThreeOutputFacet",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "The authors ask whether a fully party-permutation-symmetric, facet-defining generalization of the tripartite Mermin–Bell inequality exists for more outputs. For three outputs they give the candidate in Eq. (18). Let $[t]_3$ mean the least nonnegative residue modulo three and set\n\n$$\n\\begin{aligned}\nf_0(t)&=-3[t]_3-2[t+1]_3,\\\\\nf_1(t)&=[t]_3+[t+1]_3,\\\\\nf_2(t)&=[t]_3,\\\\\nf_3(t)&=[t]_3+[t+1]_3,\\\\\nF(p)&=\\sum_{x,y,z\\in\\{1,2\\}}\\sum_{a,b,c=0}^{2}\n f_{x+y+z-3}(a+b+c)p(a,b,c\\mid x,y,z).\n\\end{aligned}\n$$\n\nThe sum includes all distinct party permutations, so the functional is invariant under arbitrary permutations of the three parties and uses only the sum of their outcomes modulo three. The analogous binary expression reduces to Mermin–Bell by relabelling. Does $F(p)\\ge 2$ define a facet of the full three-output local polytope $\\mathcal L_3$? Prove validity on all of $\\mathcal L_3$, that its equality face is nonempty and proper, and the affine dimension identity\n\n$$\n\\dim\\operatorname{aff}\\mathcal F+1=\\dim\\operatorname{aff}\\mathcal L_3,\n\\qquad \\mathcal F=\\{p\\in\\mathcal L_3:F(p)=2\\}.\n$$",
+          "title": "Grandjean et al.’s fully symmetric Mermin–Bell facet for three outputs",
+          "value": "This exhibits a fully party-symmetric Bell facet for three outcomes that specializes to a binary Mermin–Bell inequality. It fixes the facet claim for the author's explicit ternary construction on the full local correlation polytope."
+        },
+        "zh": {
+          "statement": "作者提出，三方 Mermin–Bell 不等式能否推广到更多测量结果，同时在任意方的置换下对称并保持刻面性质。对于三个测量结果，论文给出式 (18) 的候选不等式。记 $[t]_3$ 为 $t$ 模 3 的最小非负余数，并定义\n\n$$\n\\begin{aligned}\nf_0(t)&=-3[t]_3-2[t+1]_3,\\\\\nf_1(t)&=[t]_3+[t+1]_3,\\\\\nf_2(t)&=[t]_3,\\\\\nf_3(t)&=[t]_3+[t+1]_3,\\\\\nF(p)&=\\sum_{x,y,z\\in\\{1,2\\}}\\sum_{a,b,c=0}^{2}\n f_{x+y+z-3}(a+b+c)p(a,b,c\\mid x,y,z).\n\\end{aligned}\n$$\n\n求和已包含方置换产生的所有不同项，故该泛函在三方的任意置换下不变，且只依赖三个结果之和模 3。相应的二输出表达式经重标记可化为 Mermin–Bell 不等式。判断 $F(p)\\ge 2$ 是否定义完整三输出局域多面体 $\\mathcal L_3$ 的一个刻面。证明该不等式在整个 $\\mathcal L_3$ 上有效，等号面非空且为真面，并满足仿射维数等式\n\n$$\n\\dim\\operatorname{aff}\\mathcal F+1=\\dim\\operatorname{aff}\\mathcal L_3,\n\\qquad \\mathcal F=\\{p\\in\\mathcal L_3:F(p)=2\\}.\n$$",
+          "title": "Grandjean 等人的三输出全对称 Mermin–Bell 贝尔不等式刻面",
+          "value": "该不等式给出三个测量结果时在任意方置换下对称的贝尔刻面，在二输出情形还原为 Mermin–Bell 不等式。目标精确刻画作者三输出构造在完整局域关联多面体上的刻面性质。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Basile Grandjean",
+          "Yeong-Cherng Liang",
+          "Jean-Daniel Bancal",
+          "Nicolas Brunner",
+          "Nicolas Gisin"
+        ],
+        "locator": "§IV, p. 4, first paragraph and Eq. (18), K=3; see Appendix A, p. 5, for the ternary facet enumeration.",
+        "path": "README.md",
+        "prior_credit": "Grandjean, Liang, Bancal, Brunner and Gisin gave the affirmative three-output answer in Eq. (18) after a computation of symmetric ternary sum-only facets. The binary expression reduces to Eq. (4) under a swap of the two setting labels at each party and a flip of both outcomes at one party. Appendix A reports nine inequivalent ternary classes. The literal Eq. (18) has been independently checked on all 729 deterministic strategies with 189 attaining value 2 and affine dimensions 124 (full local polytope) and 123 (equality face). The source reports failure of the candidate's facet property at K=4,5, and the registered target is restricted to the explicit ternary answer. The source's computation is a written answer. No kernel-checked proof of the ternary target has been identified at the fixed TrureTuring revision.",
+        "revision": "9a18ba8732dc33c6a7f8547915c68aa14e3d495b",
+        "sha256": "e1ccf326fe01734d6b54c3e6b1975e412c46cf29838e79f5a994694a51fb9984"
+      },
+      "state": "preparing",
+      "target_digest": "e22c8a5993c5eaa01f7c689a2849bb5cc556af6f8587fdcb06df11179becfe71"
+    }
+  }
 }
