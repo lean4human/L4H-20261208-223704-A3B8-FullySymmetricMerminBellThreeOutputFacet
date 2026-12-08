@@ -1,0 +1,91 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Alice, Bob and Charlie each have two settings numbered $1,2$, and the outcome of each setting belongs to $\\{0,1,2\\}$. A local behaviour is a convex combination of deterministic joint conditional probability tables. For a deterministic strategy $s$ assigning all six outputs $A_1,A_2,B_1,B_2,C_1,C_2$, the table is $p_s(a,b,c\\mid x,y,z)=\\mathbf 1_{\\{A_x=a,B_y=b,C_z=c\\}}$. Let $\\mathcal L_3=\\operatorname{conv}\\{p_s\\}$ in $\\mathbb R^{216}$, the full space of conditional probability tables.",
+      "id": "settings-outcomes-and-local-hull",
+      "lean_fragment": "abbrev SymmetricMerminBehaviour (K : ℕ) :=\n  (Fin 2 × Fin 2 × Fin 2) × (Fin K × Fin K × Fin K) → ℝ\n\n/-- Each party predetermines an output for each of its two settings. -/\nabbrev SymmetricMerminStrategy (K : ℕ) :=\n  (Fin 2 → Fin K) × (Fin 2 → Fin K) × (Fin 2 → Fin K)\n\n/-- The full behaviour associated with a deterministic local strategy. -/\ndef symmetricMerminVertex (K : ℕ) (s : SymmetricMerminStrategy K) :\n    SymmetricMerminBehaviour K :=\n  fun q =>\n    if s.1 q.1.1 = q.2.1 ∧ s.2.1 q.1.2.1 = q.2.2.1 ∧\n      s.2.2 q.1.2.2 = q.2.2.2 then 1 else 0\n\nnoncomputable def symmetricMerminLocalPolytope (K : ℕ) :\n    Set (SymmetricMerminBehaviour K) :=\n  convexHull ℝ (Set.range (symmetricMerminVertex K))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For three outputs they give the candidate in Eq. (18). Let $[t]_3$ mean the least nonnegative residue modulo three and set\n\n$$\n\\begin{aligned}\nf_0(t)&=-3[t]_3-2[t+1]_3,\\\\\nf_1(t)&=[t]_3+[t+1]_3,\\\\\nf_2(t)&=[t]_3,\\\\\nf_3(t)&=[t]_3+[t+1]_3,\\\\\nF(p)&=\\sum_{x,y,z\\in\\{1,2\\}}\\sum_{a,b,c=0}^{2}\n f_{x+y+z-3}(a+b+c)p(a,b,c\\mid x,y,z).\n\\end{aligned}\n$$\n\nThe sum includes all distinct party permutations, so the functional is invariant under arbitrary permutations of the three parties and uses only the sum of their outcomes modulo three.",
+      "id": "equation-18",
+      "lean_fragment": "def symmetricMerminCoefficient (K n t : ℕ) : ℤ :=\n  let r : ℤ := (t % K : ℕ)\n  let r1 : ℤ := ((t + 1) % K : ℕ)\n  if n = 0 then -3 * r - 2 * r1\n  else if n = 2 then r\n  else r + r1\n\n/-- The LHS of Eq. (18), interpreted on full conditional probabilities. -/\nnoncomputable def symmetricMerminValue (K : ℕ) (p : SymmetricMerminBehaviour K) : ℝ :=\n  ∑ x : Fin 2, ∑ y : Fin 2, ∑ z : Fin 2,\n    ∑ a : Fin K, ∑ b : Fin K, ∑ c : Fin K,\n      (symmetricMerminCoefficient K (x.val + y.val + z.val)\n        (a.val + b.val + c.val) : ℝ) * p ((x, y, z), (a, b, c))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $F(p)\\ge 2$ define a facet of the full three-output local polytope $\\mathcal L_3$? Prove validity on all of $\\mathcal L_3$, that its equality face is nonempty and proper, and the affine dimension identity\n\n$$\n\\dim\\operatorname{aff}\\mathcal F+1=\\dim\\operatorname{aff}\\mathcal L_3,\n\\qquad \\mathcal F=\\{p\\in\\mathcal L_3:F(p)=2\\}.\n$$",
+      "id": "validity-and-affine-codimension",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ p ∈ symmetricMerminLocalPolytope 3, 2 ≤ symmetricMerminValue 3 p) ∧\n  (∃ p ∈ symmetricMerminLocalPolytope 3, symmetricMerminValue 3 p = 2) ∧\n  (∃ p ∈ symmetricMerminLocalPolytope 3, 2 < symmetricMerminValue 3 p) ∧\n  Module.finrank ℝ (vectorSpan ℝ\n      {p ∈ symmetricMerminLocalPolytope 3 | symmetricMerminValue 3 p = 2}) + 1 =\n    Module.finrank ℝ (vectorSpan ℝ (symmetricMerminLocalPolytope 3))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-9a18ba8732dc33c6a7f8547915c68aa14e3d495b",
+  "reading": {
+    "en": {
+      "contribution": "The proposition fixes the explicit three-output inequality in Eq. (18) and asks whether it defines a facet of the full local polytope.",
+      "credit": "Basile Grandjean, Yeong-Cherng Liang, Jean-Daniel Bancal, Nicolas Brunner and Nicolas Gisin introduced Eq. (18) and reported its ternary facet property in 2012. The independent source review reproduced the finite calculation.",
+      "motivation": "Can a three-party Bell facet preserve every party permutation when the binary Mermin–Bell inequality is extended to three outcomes?",
+      "statement": "The authors ask whether a fully party-permutation-symmetric, facet-defining generalization of the tripartite Mermin–Bell inequality exists for more outputs. For three outputs they give the candidate in Eq. (18). Let $[t]_3$ mean the least nonnegative residue modulo three and set\n\n$$\n\\begin{aligned}\nf_0(t)&=-3[t]_3-2[t+1]_3,\\\\\nf_1(t)&=[t]_3+[t+1]_3,\\\\\nf_2(t)&=[t]_3,\\\\\nf_3(t)&=[t]_3+[t+1]_3,\\\\\nF(p)&=\\sum_{x,y,z\\in\\{1,2\\}}\\sum_{a,b,c=0}^{2}\n f_{x+y+z-3}(a+b+c)p(a,b,c\\mid x,y,z).\n\\end{aligned}\n$$\n\nThe sum includes all distinct party permutations, so the functional is invariant under arbitrary permutations of the three parties and uses only the sum of their outcomes modulo three. The analogous binary expression reduces to Mermin–Bell by relabelling. Does $F(p)\\ge 2$ define a facet of the full three-output local polytope $\\mathcal L_3$? Prove validity on all of $\\mathcal L_3$, that its equality face is nonempty and proper, and the affine dimension identity\n\n$$\n\\dim\\operatorname{aff}\\mathcal F+1=\\dim\\operatorname{aff}\\mathcal L_3,\n\\qquad \\mathcal F=\\{p\\in\\mathcal L_3:F(p)=2\\}.\n$$",
+      "title": "Grandjean et al.’s fully symmetric Mermin–Bell facet for three outputs"
+    },
+    "zh": {
+      "contribution": "目标固定原文式 (18) 的三输出构造，要求证明它在完整局域多面体上有效且等号面的仿射余维为一。",
+      "credit": "Basile Grandjean、Yeong-Cherng Liang、Jean-Daniel Bancal、Nicolas Brunner 与 Nicolas Gisin 于 2012 年给出式 (18) 并报告其三输出刻面性质。独立评审复算了该有限情形。",
+      "motivation": "三方 Mermin–Bell 不等式能否推广到三个测量结果，同时保持任意方置换下的对称性与局域刻面性质？",
+      "statement": "作者提出，三方 Mermin–Bell 不等式能否推广到更多测量结果，同时在任意方的置换下对称并保持刻面性质。对于三个测量结果，论文给出式 (18) 的候选不等式。记 $[t]_3$ 为 $t$ 模 3 的最小非负余数，并定义\n\n$$\n\\begin{aligned}\nf_0(t)&=-3[t]_3-2[t+1]_3,\\\\\nf_1(t)&=[t]_3+[t+1]_3,\\\\\nf_2(t)&=[t]_3,\\\\\nf_3(t)&=[t]_3+[t+1]_3,\\\\\nF(p)&=\\sum_{x,y,z\\in\\{1,2\\}}\\sum_{a,b,c=0}^{2}\n f_{x+y+z-3}(a+b+c)p(a,b,c\\mid x,y,z).\n\\end{aligned}\n$$\n\n求和已包含方置换产生的所有不同项，故该泛函在三方的任意置换下不变，且只依赖三个结果之和模 3。相应的二输出表达式经重标记可化为 Mermin–Bell 不等式。判断 $F(p)\\ge 2$ 是否定义完整三输出局域多面体 $\\mathcal L_3$ 的一个刻面。证明该不等式在整个 $\\mathcal L_3$ 上有效，等号面非空且为真面，并满足仿射维数等式\n\n$$\n\\dim\\operatorname{aff}\\mathcal F+1=\\dim\\operatorname{aff}\\mathcal L_3,\n\\qquad \\mathcal F=\\{p\\in\\mathcal L_3:F(p)=2\\}.\n$$",
+      "title": "Grandjean 等人的三输出全对称 Mermin–Bell 贝尔不等式刻面"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-223704-A3B8-FullySymmetricMerminBellThreeOutputFacet",
+  "review_scope": {
+    "boundary_cases": "Equation (18) is printed for K = 2,3. Its ternary version is frozen here. The authors report failure of the facet property at K = 4 and 5 for the candidate.",
+    "correspondence": {
+      "conclusion": "The literal Eq. (18) has local lower bound 2 and a proper nonempty equality face of affine codimension one.",
+      "correspondence": "The submitted English and Chinese content preserve the four setting-weight coefficient functions, full table domain, inequality direction and affine dimension identity. Frozen Lean uses the eight setting triples, all outcomes and the finrank of the direction of each affine span.",
+      "definitions": "Equation (2) defines bracket expectations. The deterministic tables in Section II and footnote 1 generate the local polytope. Each term in Eq. (18) uses the residue of the sum of the three outcomes.",
+      "hypotheses": "Three parties with two settings per party and three outcomes per setting. Local behaviours are convex mixtures of deterministic tables.",
+      "reviewer": "site-review-GXfiZYLQARlDZPdvedPR8PgeVMkS9W_WjQHEmw9dQPc",
+      "scope": "Section IV’s concrete ternary construction answers the existence question for three outputs. The Appendix B uniform facet conjecture for (B1) specializes at K = 3 to an equivalent facet via relabelling. The two registered scopes are ternary and uniform respectively.",
+      "source_statement": "arXiv:1204.3829v2, Section IV, PDF p. 4, asks for a more symmetric generalization of the tripartite Mermin–Bell facet and supplies Eq. (18) for K = 2,3."
+    },
+    "dependencies": "The exact frozen file elaborated under Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The ternary facet proof remains to be formalized.",
+    "domains": "All 729 deterministic strategies on three parties, two settings and three outputs. Real convex mixtures take values in 216 conditional probability coordinates.",
+    "nonvacuity": "The deterministic all-zero strategy attains 2 and the strategy with only Charlie’s second output equal to 1 gives 8.",
+    "preparer": "site-publication-9a18ba8732dc33c6a7f8547915c68aa14e3d495b",
+    "reviewer": "site-review-GXfiZYLQARlDZPdvedPR8PgeVMkS9W_WjQHEmw9dQPc",
+    "source_sha256": "e1ccf326fe01734d6b54c3e6b1975e412c46cf29838e79f5a994694a51fb9984",
+    "target_digest": "e22c8a5993c5eaa01f7c689a2849bb5cc556af6f8587fdcb06df11179becfe71"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Basile Grandjean",
+      "Yeong-Cherng Liang",
+      "Jean-Daniel Bancal",
+      "Nicolas Brunner",
+      "Nicolas Gisin"
+    ],
+    "locator": "§IV, p. 4, first paragraph and Eq. (18), K=3; see Appendix A, p. 5, for the ternary facet enumeration.",
+    "path": "README.md",
+    "prior_credit": "Grandjean, Liang, Bancal, Brunner and Gisin gave the affirmative three-output answer in Eq. (18) after a computation of symmetric ternary sum-only facets. The binary expression reduces to Eq. (4) under a swap of the two setting labels at each party and a flip of both outcomes at one party. Appendix A reports nine inequivalent ternary classes. The literal Eq. (18) has been independently checked on all 729 deterministic strategies with 189 attaining value 2 and affine dimensions 124 (full local polytope) and 123 (equality face). The source reports failure of the candidate's facet property at K=4,5, and the registered target is restricted to the explicit ternary answer. The source's computation is a written answer. No kernel-checked proof of the ternary target has been identified at the fixed TrureTuring revision.",
+    "revision": "9a18ba8732dc33c6a7f8547915c68aa14e3d495b",
+    "sha256": "e1ccf326fe01734d6b54c3e6b1975e412c46cf29838e79f5a994694a51fb9984"
+  },
+  "source_digest": "e1ccf326fe01734d6b54c3e6b1975e412c46cf29838e79f5a994694a51fb9984",
+  "sources": {
+    "README.md": {
+      "sha256": "e1ccf326fe01734d6b54c3e6b1975e412c46cf29838e79f5a994694a51fb9984"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Combination\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.LinearAlgebra.Dual.Lemmas\n\nopen scoped BigOperators\n\n/-- Full conditional-probability table. Lean settings 0 and 1 correspond to\nsettings 1 and 2 in the paper. -/\nabbrev SymmetricMerminBehaviour (K : ℕ) :=\n  (Fin 2 × Fin 2 × Fin 2) × (Fin K × Fin K × Fin K) → ℝ\n\n/-- Each party predetermines an output for each of its two settings. -/\nabbrev SymmetricMerminStrategy (K : ℕ) :=\n  (Fin 2 → Fin K) × (Fin 2 → Fin K) × (Fin 2 → Fin K)\n\n/-- The full behaviour associated with a deterministic local strategy. -/\ndef symmetricMerminVertex (K : ℕ) (s : SymmetricMerminStrategy K) :\n    SymmetricMerminBehaviour K :=\n  fun q =>\n    if s.1 q.1.1 = q.2.1 ∧ s.2.1 q.1.2.1 = q.2.2.1 ∧\n      s.2.2 q.1.2.2 = q.2.2.2 then 1 else 0\n\nnoncomputable def symmetricMerminLocalPolytope (K : ℕ) :\n    Set (SymmetricMerminBehaviour K) :=\n  convexHull ℝ (Set.range (symmetricMerminVertex K))\n\n/-- Coefficient of the outcome-sum residue in Eq. (18), with all\ndistinct party permutations included. Here n is the number of settings\nlabelled 2 in the paper. -/\ndef symmetricMerminCoefficient (K n t : ℕ) : ℤ :=\n  let r : ℤ := (t % K : ℕ)\n  let r1 : ℤ := ((t + 1) % K : ℕ)\n  if n = 0 then -3 * r - 2 * r1\n  else if n = 2 then r\n  else r + r1\n\n/-- The LHS of Eq. (18), interpreted on full conditional probabilities. -/\nnoncomputable def symmetricMerminValue (K : ℕ) (p : SymmetricMerminBehaviour K) : ℝ :=\n  ∑ x : Fin 2, ∑ y : Fin 2, ∑ z : Fin 2,\n    ∑ a : Fin K, ∑ b : Fin K, ∑ c : Fin K,\n      (symmetricMerminCoefficient K (x.val + y.val + z.val)\n        (a.val + b.val + c.val) : ℝ) * p ((x, y, z), (a, b, c))\n\n/-- Section IV, Eq. (18), K = 3: validity and a nonempty proper\nequality face of affine codimension one in the full local polytope. -/\ndef wishpool_target_prop : Prop :=\n  (∀ p ∈ symmetricMerminLocalPolytope 3, 2 ≤ symmetricMerminValue 3 p) ∧\n  (∃ p ∈ symmetricMerminLocalPolytope 3, symmetricMerminValue 3 p = 2) ∧\n  (∃ p ∈ symmetricMerminLocalPolytope 3, 2 < symmetricMerminValue 3 p) ∧\n  Module.finrank ℝ (vectorSpan ℝ\n      {p ∈ symmetricMerminLocalPolytope 3 | symmetricMerminValue 3 p = 2}) + 1 =\n    Module.finrank ℝ (vectorSpan ℝ (symmetricMerminLocalPolytope 3))\n",
+    "state": "preparing",
+    "target_digest": "e22c8a5993c5eaa01f7c689a2849bb5cc556af6f8587fdcb06df11179becfe71"
+  },
+  "target_id": "proposition"
+}
